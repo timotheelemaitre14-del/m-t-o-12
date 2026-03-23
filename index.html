@@ -1,13 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Storm Alert Map</title>
+  <title>Carte Vigilance Orages</title>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <style>
+    body { margin: 0; font-family: Arial; }
+    #map { height: 100vh; }
+    .legend {
+      background: white;
+      padding: 10px;
+      line-height: 1.5;
+      border-radius: 8px;
+    }
+  </style>
 </head>
 <body>
-    <h1>Storm Alert Map</h1>
-    <p>This is a map displaying storm alerts in real-time.</p>
-    <!-- Additional map content goes here -->
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+
+// Créer la carte (France)
+var map = L.map('map').setView([46.5, 2.5], 6);
+
+// Fond de carte
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+// Zones météo (exemples)
+
+// Zone 1 (orange)
+L.polygon([
+  [48, 2],
+  [47, 1],
+  [46, 2]
+], {color: 'orange', fillOpacity: 0.5})
+.addTo(map)
+.bindPopup("⚡ Orages FORTS (Niveau 3)");
+
+// Zone 2 (rouge)
+L.polygon([
+  [45, 3],
+  [44, 2],
+  [43, 3]
+], {color: 'red', fillOpacity: 0.5})
+.addTo(map)
+.bindPopup("⛈️ Orages VIOLENTS (Niveau 4)");
+
+// Légende
+var legend = L.control({position: 'bottomright'});
+
+legend.onAdd = function () {
+  var div = L.DomUtil.create('div', 'legend');
+  div.innerHTML += "<b>NIVEAUX ORAGES</b><br";
+  div.innerHTML += "🟢 Faible<br>";
+  div.innerHTML += "🟡 Modéré<br>";
+  div.innerHTML += "🟠 Fort<br>";
+  div.innerHTML += "🔴 Violent<br>";
+  div.innerHTML += "🟣 Extrême<br>";
+  return div;
+};
+
+legend.addTo(map);
+
+</script>
+
 </body>
 </html>
